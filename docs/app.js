@@ -464,6 +464,7 @@ function standingsView(data, route, params) {
     bodyRows,
     "data-table",
     rowClasses,
+    ["numeric", "", "player-profile-cell", "numeric", "numeric", "numeric", "numeric", "numeric"],
   ));
   root.append(element("p", "* = reservespeler.", "reserve-footnote"));
   return root;
@@ -589,6 +590,9 @@ function scoresTable(data, selectedDate, playerQuery) {
         cell("Score", row.team2Score, "numeric"),
       ];
     }),
+    "data-table",
+    [],
+    ["", "numeric", "numeric", "", "numeric", "", "numeric"],
   );
 }
 
@@ -618,6 +622,9 @@ function pairingsTable(playerQuery) {
       playerCell("Speler 2", row.player2),
       cell("Samen gespeeld", row.count, "numeric"),
     ]),
+    "data-table",
+    [],
+    ["", "", "numeric"],
   );
 }
 
@@ -658,7 +665,7 @@ function seasonsView(seasonData) {
     rows,
     "data-table",
     [],
-    ["", "", "", "rank-gold", "rank-silver", "rank-bronze", "rank-lantern"],
+    ["", "", "numeric", "rank-gold", "rank-silver", "rank-bronze", "rank-lantern", ""],
   );
 }
 
@@ -677,7 +684,7 @@ function hallOfFameView() {
     ]),
     "data-table",
     [],
-    ["", "", "rank-gold", "rank-silver", "rank-bronze", "rank-lantern"],
+    ["", "player-profile-cell", "numeric rank-gold", "numeric rank-silver", "numeric rank-bronze", "numeric rank-lantern"],
   );
 }
 
