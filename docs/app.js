@@ -27,6 +27,7 @@ let manifest;
 let players = [];
 let pairings = [];
 let hallOfFame = [];
+let playerRoutes = {};
 const seasonCache = new Map();
 let activeRender = 0;
 
@@ -54,17 +55,32 @@ function playerSlug(name) {
     .normalize("NFKD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLocaleLowerCase("nl")
+    .replace(/&/g, " and ")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "") || "speler";
 }
 
 function profileAction(name, className = "player-profile-action") {
   const display = String(name || "").trim();
-  if (!display || /^Reserve\s+\d+$/i.test(display)) {
+  if (!display || display.endsWith("*") || /^Reserve\s+\d+$/i.test(display)) {
     return element("span", "", className + " is-hidden");
   }
-  const link = element("a", "👤", className);
-  link.href = `#/speler/${playerSlug(display)}`;
+  const link = element("a", undefined, className);
+  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  icon.setAttribute("focusable", "false");
+  const head = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  head.setAttribute("cx", "12");
+  head.setAttribute("cy", "8");
+  head.setAttribute("r", "3.25");
+  const shoulders = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  shoulders.setAttribute("d", "M5.5 20a6.5 6.5 0 0 1 13 0");
+  icon.append(head, shoulders);
+  link.append(icon);
+  const slug = playerSlug(display);
+  const profileRoute = playerRoutes[slug] || slug;
+  link.href = `#/speler/${encodeURIComponent(profileRoute)}`;
   link.setAttribute("aria-label", `Open profiel van ${display}`);
   link.title = `Open profiel van ${display}`;
   return link;
@@ -650,9 +666,10 @@ function hallOfFameView() {
   elements.controls.replaceChildren();
   if (!hallOfFame.length) return emptyState("Nog geen Hall of Fame-resultaten.");
   return table(
-    ["Speler", "🥇 Goud", "🥈 Zilver", "🥉 Brons", "🏮 Rode lantaarn"],
+    ["Speler", "Profiel", "🥇 Goud", "🥈 Zilver", "🥉 Brons", "🏮 Rode lantaarn"],
     hallOfFame.map((row) => [
       playerCell("Speler", row.Player),
+      profileCell(row.Player),
       cell("🥇 Goud", row.Gold, "numeric rank-gold"),
       cell("🥈 Zilver", row.Silver, "numeric rank-silver"),
       cell("🥉 Brons", row.Bronze, "numeric rank-bronze"),
@@ -660,15 +677,15 @@ function hallOfFameView() {
     ]),
     "data-table",
     [],
-    ["", "rank-gold", "rank-silver", "rank-bronze", "rank-lantern"],
+    ["", "", "rank-gold", "rank-silver", "rank-bronze", "rank-lantern"],
   );
 }
 
 async function loadPlayerProfile(slug) {
-  const safeSlug = String(slug || "").trim();
-  if (!safeSlug) return null;
+  const safeRoute = String(slug || "").trim();
+  if (!/^(?:plr_[a-z0-9]{5}|[a-z0-9-]+)$/i.test(safeRoute)) return null;
   try {
-    return await fetchJson(`players/${safeSlug}.json`);
+    return await fetchJson(`players/${safeRoute}.json`);
   } catch (error) {
     console.warn("Spelersprofiel niet beschikbaar", error);
     return null;
@@ -816,6 +833,29 @@ async function start() {
     manifest = await response.json();
     if (!manifest.buildId || !manifest.activeSeason || !Array.isArray(manifest.seasons)) {
       throw new Error("Het snapshotmanifest heeft een ongeldig schema.");
+    }
+    const routesResponse = await fetch(
+      `./data/player-routes.json?v=${encodeURIComponent(manifest.buildId)}`,
+      { headers: { Accept: "application/json" } },
+    );
+    if (routesResponse.status !== 404) {
+      if (!routesResponse.ok) {
+        throw new Error("De spelerprofielroutes konden niet worden geladen.");
+      }
+      const routes = await routesResponse.json();
+      if (
+        !routes
+        || typeof routes !== "object"
+        || Array.isArray(routes)
+        || Object.entries(routes).some(([slug, route]) => (
+          !/^[a-z0-9-]+$/i.test(slug)
+          || typeof route !== "string"
+          || !/^(?:plr_[a-z0-9]{5}|[a-z0-9-]+)$/i.test(route)
+        ))
+      ) {
+        throw new Error("De spelerprofielroutes hebben een ongeldig schema.");
+      }
+      playerRoutes = routes;
     }
     elements.build.textContent = `Snapshot ${manifest.buildId}`;
     if (!window.location.hash) {
