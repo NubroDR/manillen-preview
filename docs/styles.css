@@ -399,8 +399,10 @@ select:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
-  min-height: 44px;
+  width: 1.5rem;
+  height: 1.5rem;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
   padding: 0;
   border: 0;
   background: transparent;
@@ -418,6 +420,16 @@ select:focus-visible {
   border-radius: 999px;
   background: var(--surface-muted);
   box-sizing: border-box;
+  content: "";
+  transform: translate(-50%, -50%);
+}
+
+.player-profile-action::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
   content: "";
   transform: translate(-50%, -50%);
 }
@@ -553,7 +565,7 @@ select:focus-visible {
 
 .player-result-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto 1.5rem;
   min-width: 0;
   min-height: 40px;
   align-items: center;
@@ -566,8 +578,17 @@ select:focus-visible {
 }
 
 .player-result-name {
+  grid-column: 1;
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+.player-result-record {
+  grid-column: 2;
+}
+
+.player-result-row .player-profile-action {
+  grid-column: 3;
 }
 
 .player-profile {
