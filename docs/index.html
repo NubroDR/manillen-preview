@@ -8,16 +8,17 @@
     <meta name="description" content="Alleen-lezen overzicht van Manillen-speeldagen, tussenstand en parenhistoriek.">
     <title>Manillen | Speeldagen</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./styles.css?v=ac097b82197c03fe-d193efe0649d">
-    <script type="module" src="./service-worker-cleanup.js?v=ac097b82197c03fe-d193efe0649d"></script>
-    <script type="module" src="./app.js?v=ac097b82197c03fe-d193efe0649d"></script>
+    <link rel="stylesheet" href="./styles.css?v=ac097b82197c03fe-3b45b1de330b">
+    <script type="module" src="./service-worker-cleanup.js?v=ac097b82197c03fe-3b45b1de330b"></script>
+    <script type="module" src="./app.js?v=ac097b82197c03fe-3b45b1de330b"></script>
   </head>
   <body>
     <div class="app-shell">
       <header class="site-header">
-        <a class="brand" href="#/tussenstand" aria-label="Manillen, startpagina">
+        <a class="brand" href="#/tussenstand">
           <span class="brand-mark" aria-hidden="true">M</span>
           <span>MANILLEN <span class="brand-slash">/</span> OVERZICHT</span>
+          <span class="visually-hidden">, startpagina</span>
         </a>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
           <span id="theme-icon" aria-hidden="true">🌙</span>
@@ -59,7 +60,7 @@
             </div>
             <p id="build-label" class="build-label"></p>
           </div>
-          <div id="view-controls" class="view-controls" aria-label="Filters"></div>
+          <div id="view-controls" class="view-controls" role="group" aria-label="Filters"></div>
           <div id="view-content" aria-live="polite" aria-busy="true">
             <div class="loading-state">
               <span class="loading-indicator" aria-hidden="true"></span>
