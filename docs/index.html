@@ -21,9 +21,9 @@
         // No storage (private mode): the light theme stays.
       }
     </script>
-    <link rel="stylesheet" href="./styles.css?v=84e9e2875b4a84dc-34e6ab5b90d7">
-    <script type="module" src="./service-worker-cleanup.js?v=84e9e2875b4a84dc-34e6ab5b90d7"></script>
-    <script type="module" src="./app.js?v=84e9e2875b4a84dc-34e6ab5b90d7"></script>
+    <link rel="stylesheet" href="./styles.css?v=84e9e2875b4a84dc-7b144e128577">
+    <script type="module" src="./service-worker-cleanup.js?v=84e9e2875b4a84dc-7b144e128577"></script>
+    <script type="module" src="./app.js?v=84e9e2875b4a84dc-7b144e128577"></script>
   </head>
   <body>
     <div class="app-shell">
@@ -77,7 +77,7 @@
             // content does not jump when they arrive. Keep in sync with
             // filterFieldCount in app.js.
             (() => {
-              const counts = { tussenstand: 2, speeldagen: 2, scores: 3, parenhistoriek: 1 };
+              const counts = { tussenstand: 2, speeldagen: 2, scores: 4, parenhistoriek: 1 };
               const known = ["seizoenen", "hall-of-fame", "speler", ...Object.keys(counts)];
               const path = window.location.hash.slice(1).split("?")[0].replace(/^\/+/, "");
               const route = known.includes(path.split("/")[0]) ? path.split("/")[0] : "tussenstand";
